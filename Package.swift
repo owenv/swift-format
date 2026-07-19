@@ -1,4 +1,4 @@
-// swift-tools-version: 6.0
+// swift-tools-version: 999.0;(experimentalMultiLang)
 //===----------------------------------------------------------------------===//
 //
 // This source file is part of the Swift.org open source project
@@ -34,11 +34,6 @@ var products: [Product] = [
 ]
 
 var targets: [Target] = [
-  .target(
-    name: "_SwiftFormatInstructionCounter",
-    exclude: ["CMakeLists.txt"]
-  ),
-
   .target(
     name: "SwiftFormat",
     dependencies: [
@@ -95,11 +90,11 @@ var targets: [Target] = [
   .executableTarget(
     name: "swift-format",
     dependencies: [
-      "_SwiftFormatInstructionCounter",
       "SwiftFormat",
       .product(name: "ArgumentParser", package: "swift-argument-parser"),
     ] + swiftSyntaxDependencies(["SwiftDiagnostics", "SwiftParser", "SwiftSyntax"]),
     exclude: ["CMakeLists.txt"],
+    swiftSettings: [.bridgingHeader("swift-format-bridging-header.h", visibility: .internal)],
     linkerSettings: swiftformatLinkSettings
   ),
 

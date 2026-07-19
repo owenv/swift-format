@@ -17,8 +17,6 @@
 #endif
 #endif
 
-#include "InstructionsExecuted.h"
-
 #ifdef TARGET_IS_MACOS
 #include <libproc.h>
 #include <sys/resource.h>
